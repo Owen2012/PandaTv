@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0d0b" />
+    <title>Panda</title>
+    <link rel="stylesheet" href="./src/boot.css" />
+  </head>
+  <body>
+    <div id="root">
+      <section class="web-boot">
+        <h1>Panda</h1>
+        <p id="web-boot-status" role="status">正在启动…</p>
+        <button id="web-boot-retry" type="button" hidden onclick="location.reload()">重试</button>
+      </section>
+    </div>
+    <script>
+      function pandaBootFailed() {
+        var status = document.getElementById('web-boot-status');
+        var retry = document.getElementById('web-boot-retry');
+        if (status && retry) {
+          status.textContent = '应用启动失败';
+          status.setAttribute('role', 'alert');
+          retry.hidden = false;
+        }
+      }
+      setTimeout(pandaBootFailed, 30000);
+    </script>
+    <script type="module" src="./src/main.tsx" onerror="pandaBootFailed()"></script>
+  </body>
+</html>

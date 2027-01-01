@@ -1,0 +1,14 @@
+/* Web-only adjustments. Shared desktop styles stay untouched. */
+
+/* The custom title bar is kept for visual parity with Windows; the browser
+   already provides its own native window controls, so only enable the
+   maximize/fullscreen button and keep the rest inert but visible. */
+html[data-web] .winctl__btn--close,
+html[data-web] .winctl__btn:first-child {
+  cursor: default;
+  opacity: .55;
+}
+
+html[data-web] body {
+  overscroll-behavior: none;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "panda-web",
+  "version": "1.2.23",
+  "private": true,
+  "type": "module",
+  "description": "Panda 影视网页版（Cloudflare Workers）",
+  "scripts": {
+    "dev": "node ../node_modules/vite/bin/vite.js --config vite.config.ts",
+    "build": "node ../node_modules/vite/bin/vite.js build --config vite.config.ts",
+    "typecheck": "node ../node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
+    "cf:dev": "wrangler dev",
+    "cf:dry-run": "wrangler deploy --dry-run --outdir .wrangler-dist",
+    "cf:deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

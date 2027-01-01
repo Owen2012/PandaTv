@@ -1,0 +1,5 @@
+html, body { background: #0e0d0b; color: #f5f2ea; margin: 0; padding: 0; }
+.web-boot { min-height: 100vh; box-sizing: border-box; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 32px; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+.web-boot h1, .web-boot p { margin: 0; }
+.web-boot p { color: #b9b4a8; }
+.web-boot button { border: 0; border-radius: 8px; padding: 8px 22px; background: #f5f2ea; color: #0e0d0b; font: inherit; cursor: pointer; }
