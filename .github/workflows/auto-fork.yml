@@ -15,19 +15,21 @@ permissions:
 
 env:
   # 你 Fork 里要同步的分支名
-  TARGET_SYNC_BRANCH: master
+  TARGET_SYNC_BRANCH: main
   # 上游仓库的分支名
-  UPSTREAM_SYNC_BRANCH: master
-  # 上游仓库地址，格式为 owner/repo
-  UPSTREAM_SYNC_REPO: 7788dev/PandaTv
-  # 飞书机器人 Webhook 地址
+  UPSTREAM_SYNC_BRANCH: main
+  # 上游仓库地址，格式为 owner/repo，不要带 https://github.com/ 前缀
+  UPSTREAM_SYNC_REPO: shuaiplus/nodewarden
+  # 飞书机器人 Webhook 地址，换成你自己的真实地址
   FEISHU_WEBHOOK_URL: ${{ vars.VAR_FEISHU_WEBHOOK_URL }}
-  # 飞书消息正文
-  FEISHU_MESSAGE_TEXT: 仓库自动fork：PandaTv
+  # 飞书消息正文，可以自定义
+  FEISHU_MESSAGE_TEXT: 仓库自动fork：myWarden
 
 on:
   schedule:
-  - cron: '0 4 * * 1'
+    - cron: '0 4 * * 1'
+
+  # 手动触发：在 Actions 页面会出现一个 "Run workflow" 按钮
   workflow_dispatch:
     inputs:
       sync_test_mode:
