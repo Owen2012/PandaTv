@@ -30,7 +30,7 @@ on:
   # '0 4 * * 1' 表示每周一的 北京时间12点
   # 格式：分 时 日 月 星期
   schedule:
-    - cron: '0 15 * * *'
+    - cron: '0 4 * * 1'
 
   # 手动触发：在 Actions 页面会出现一个 "Run workflow" 按钮
   workflow_dispatch:
@@ -64,21 +64,7 @@ jobs:
           # 指定要检出的分支，值来自顶部 env 里的 TARGET_SYNC_BRANCH
           ref: ${{ env.TARGET_SYNC_BRANCH }}
           # 不保留默认的认证凭据，避免后续步骤意外使用错误的 token
-          persist-credentials: false
-
-      # ------------------------------------------------------
-      # 步骤 1.5：用 GitHub App 生成安装令牌（带 workflows 权限）
-      # 这是解决 "refusing to allow a GitHub App to create or update
-      # workflow" 错误的关键步骤
-      # ------------------------------------------------------
-      - name: 生成 GitHub App 令牌
-        id: app-token
-        uses: actions/create-github-app-token@v1
-        with:
-          app-id: ${{ secrets.APP_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: PandaTv
+          persist-credentials: true
 
       # ------------------------------------------------------
       # 步骤 2：执行同步动作（核心步骤）
@@ -90,8 +76,9 @@ jobs:
         with:
           # 你 Fork 里要更新的分支名
           target_sync_branch: ${{ env.TARGET_SYNC_BRANCH }}
-          # 推送到你 Fork 的认证令牌：使用 GitHub App 令牌（含 workflows 权限）
-          target_repo_token: ${{ steps.app-token.outputs.token }}
+          # 推送到你 Fork 的认证令牌
+          # 官方 README 强调：必须原样写成 ${{ secrets.GITHUB_TOKEN }}
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
           # 上游仓库的分支名
           upstream_sync_branch: ${{ env.UPSTREAM_SYNC_BRANCH }}
           # 上游仓库地址，格式为 owner/repo
@@ -99,10 +86,12 @@ jobs:
           # 测试模式：手动触发时勾选 sync_test_mode 即为 true，只检查不推送
           test_mode: ${{ inputs.sync_test_mode }}
 
+
       # 无论结果如何，都打印 has_new_commits 的实际值，方便排查
-      - name: '打印 has_new_commits 的实际值'
+      - name: ‘打印 has_new_commits 的实际值’
         run: |
           echo "has_new_commits=[${{ steps.sync.outputs.has_new_commits }}]"
+      
 
       # ------------------------------------------------------
       # 步骤 4：如果发现新提交，发送飞书 Webhook 通知
@@ -121,7 +110,6 @@ jobs:
                 "text": "${{ env.FEISHU_MESSAGE_TEXT }}"
               }
             }'
-
       # ------------------------------------------------------
       # 步骤 5：保活
       # 如果本次没有任何新提交，就创建一个空提交并推送，
